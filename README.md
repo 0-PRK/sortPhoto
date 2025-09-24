@@ -46,8 +46,30 @@ A comprehensive Python toolkit for organizing and managing photo and video colle
 
 2. **Install required dependencies**:
    ```bash
+   # Install from requirements file (recommended)
+   pip install -r requirements.txt
+   
+   # Or install manually
    pip install exifread tinytag
    ```
+
+### Optional: Using Virtual Environment
+
+For a clean installation, consider using a virtual environment:
+
+```bash
+# Create virtual environment
+python -m venv sortphoto-env
+
+# Activate virtual environment
+# Windows:
+sortphoto-env\Scripts\activate
+# macOS/Linux:
+source sortphoto-env/bin/activate
+
+# Install dependencies
+pip install -r requirements.txt
+```
 
 ## Usage
 
