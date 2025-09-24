@@ -90,7 +90,7 @@ def main():
                 continue
             
             year_folder = os.path.join(args.dest_dir, str(creation_date.year))
-            month_folder = os.path.join(year_folder, creation_date.strftime('%B'))
+            month_folder = os.path.join(year_folder, creation_date.strftime('%m-%B'))
             destination_path = os.path.join(month_folder, filename)
             
             print(f"Processing: {filename} -> {destination_path}")
