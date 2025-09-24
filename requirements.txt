@@ -1,0 +1,17 @@
+# SortPhoto - Media Organization Toolkit
+# Required Python packages for photo/video organization and metadata extraction
+
+# EXIF data extraction for photos and RAW files
+exifread>=3.0.0
+
+# Metadata extraction for video and audio files
+tinytag>=1.9.0
+
+# Core Python libraries (usually included with Python)
+# argparse - Command line argument parsing (built-in)
+# os - Operating system interface (built-in)
+# shutil - High-level file operations (built-in)
+# datetime - Date and time handling (built-in)
+# hashlib - Secure hash algorithms (built-in)
+# logging - Logging facility (built-in)
+# collections - Specialized container datatypes (built-in)
