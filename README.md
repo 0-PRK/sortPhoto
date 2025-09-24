@@ -192,15 +192,16 @@ python sort.py "C:\Camera Import" "C:\Photos" --test
 # 2. Do the actual sorting (copy for safety)
 python sort.py "C:\Camera Import" "C:\Photos" --copy
 
-# 3. Find and remove duplicates
+# 3. Find and remove duplicates in organized photos
 python find_duplicates.py "C:\Photos" --delete
 
-# 4. Clean up any junk files
+# 4. Check what's left in the source (copy important files if needed)
+python scan_leftovers.py "C:\Camera Import"
+# Manually copy any important files that were skipped
+
+# 5. Clean up any junk files from organized photos
 python clean_junk.py "C:\Photos" --test
 python clean_junk.py "C:\Photos"
-
-# 5. Check what's left in the source
-python scan_leftovers.py "C:\Camera Import"
 ```
 
 ### 2. Quick Analysis and Cleanup
@@ -255,10 +256,6 @@ Before contributing, please:
 4. Commit your changes (`git commit -m 'Add amazing feature'`)
 5. Push to the branch (`git push origin feature/amazing-feature`)
 6. Open a Pull Request
-
-## License
-
-This project is open source and available under the [MIT License](LICENSE).
 
 ## Troubleshooting
 
