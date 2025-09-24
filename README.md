@@ -1,6 +1,6 @@
 # SortPhoto - Media Organization Toolkit
 
-A comprehensive Python toolkit for organizing and managing photo and video collections. This project includes three powerful utilities to help you sort, clean, and analyze your media files.
+A comprehensive Python toolkit for organizing and managing photo and video collections. This project includes four powerful utilities to help you sort, clean, analyze, and deduplicate your media files.
 
 ## Features
 
@@ -29,11 +29,18 @@ A comprehensive Python toolkit for organizing and managing photo and video colle
 - **Sample file listing** for each extension type
 - **Hidden file filtering** (skips system files)
 
+### 🔄 Duplicate File Detection (`find_duplicates.py`)
+- **Content-based duplicate detection** using SHA256 hashing
+- **Safe duplicate removal** with confirmation prompts
+- **Preserves one copy** of each unique file
+- **Detailed reporting** of duplicate sets
+- **Cross-directory scanning** for comprehensive analysis
+
 ## Installation
 
 1. **Clone this repository**:
    ```bash
-   git clone <repository-url>
+   git clone https://github.com/0-PRK/sortPhoto.git
    cd sortPhoto
    ```
 
@@ -101,6 +108,29 @@ Extension: .json       | Files Found: 12
 Extension: .thm        | Files Found: 8
 ```
 
+### Find and Remove Duplicates
+
+Detect and optionally remove duplicate files based on content:
+
+```bash
+# Find duplicates without deleting
+python find_duplicates.py "C:\Organized Photos"
+
+# Find and delete duplicates (with confirmation)
+python find_duplicates.py "C:\Organized Photos" --delete
+```
+
+**Example output**:
+```
+Set 1 (Hash: a1b2c3d4e5...):
+  - Original: C:\Photos\2023\January\IMG_001.jpg
+  - DUPLICATE: C:\Photos\2023\February\IMG_001_copy.jpg
+
+Set 2 (Hash: f6g7h8i9j0...):
+  - Original: C:\Photos\2024\March\VIDEO_001.mp4
+  - DUPLICATE: C:\Photos\Backup\VIDEO_001.mp4
+```
+
 ## Dependencies
 
 - **Python 3.6+**
@@ -132,7 +162,7 @@ pip install exifread tinytag
 
 ## Common Workflows
 
-### 1. Full Photo Organization Workflow
+### 1. Complete Photo Organization Workflow
 ```bash
 # 1. First, test the sorting to see what will happen
 python sort.py "C:\Camera Import" "C:\Photos" --test
@@ -140,20 +170,26 @@ python sort.py "C:\Camera Import" "C:\Photos" --test
 # 2. Do the actual sorting (copy for safety)
 python sort.py "C:\Camera Import" "C:\Photos" --copy
 
-# 3. Clean up any junk files
+# 3. Find and remove duplicates
+python find_duplicates.py "C:\Photos" --delete
+
+# 4. Clean up any junk files
 python clean_junk.py "C:\Photos" --test
 python clean_junk.py "C:\Photos"
 
-# 4. Check what's left in the source
+# 5. Check what's left in the source
 python scan_leftovers.py "C:\Camera Import"
 ```
 
-### 2. Quick Analysis Before Cleanup
+### 2. Quick Analysis and Cleanup
 ```bash
 # See what's in a directory before processing
 python scan_leftovers.py "C:\Messy Photos"
 
-# Clean junk files first
+# Find duplicates first
+python find_duplicates.py "C:\Messy Photos" --delete
+
+# Clean junk files
 python clean_junk.py "C:\Messy Photos" --test
 python clean_junk.py "C:\Messy Photos"
 
@@ -161,13 +197,46 @@ python clean_junk.py "C:\Messy Photos"
 python sort.py "C:\Messy Photos" "C:\Clean Photos" --copy
 ```
 
+### 3. Maintenance Workflow (for existing collections)
+```bash
+# Regular maintenance of organized photos
+python find_duplicates.py "C:\Organized Photos" --delete
+python clean_junk.py "C:\Organized Photos"
+python scan_leftovers.py "C:\Organized Photos"
+```
+
+## Project Structure
+
+```
+sortPhoto/
+├── sort.py              # Main photo/video organization script
+├── clean_junk.py        # System file cleanup utility
+├── scan_leftovers.py    # Directory analysis tool
+├── find_duplicates.py   # Duplicate file detection and removal
+├── README.md           # This documentation
+└── .gitignore          # Git ignore rules
+```
+
 ## Contributing
 
-Feel free to submit issues, fork the repository, and create pull requests for any improvements.
+Contributions are welcome! Please feel free to:
+
+- 🐛 **Report bugs** by opening an issue
+- 💡 **Suggest features** or improvements
+- 🔧 **Submit pull requests** for bug fixes or new features
+- 📚 **Improve documentation**
+
+Before contributing, please:
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/amazing-feature`)
+3. Test your changes thoroughly
+4. Commit your changes (`git commit -m 'Add amazing feature'`)
+5. Push to the branch (`git push origin feature/amazing-feature`)
+6. Open a Pull Request
 
 ## License
 
-This project is open source. Please check the license file for details.
+This project is open source and available under the [MIT License](LICENSE).
 
 ## Troubleshooting
 
